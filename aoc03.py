@@ -28,18 +28,10 @@ for tree in trees:
 print('Part 1: ' + str(squares))
 
 # Now for part 2
-# Two passes: one for non-rotated, one for rotated.
-# Makes the filtering easier.  Assuiming only a <90 degree rotation clockwise 
+# You already have the non-rotated squares.
+# Rotate assuming only a <90 degree rotation clockwise 
 # from non-rotated
-# squares = 0
-# for tree in trees:
-#     bls = [x for x in trees if (x[0] == tree[0] and x[1] > tree[1])]
-#     for bl in bls:
-#         length = bl[1] - tree[1]
-#         ur = (tree[0] + length, tree[1])
-#         lr = (bl[0] + length, bl[1])
-#         if (ur in trees and lr in trees):
-#             squares += 1
+
 for tree in trees:
     bls = [x for x in trees if (x[0] < tree[0] and x[1] > tree[1])]
     for bl in bls:
