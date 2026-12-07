@@ -37,7 +37,7 @@ def update_display(display, button):
 
 numbers = set()
 # 1 button press
-combinations = [x for x in product(buttons, repeat = 1)]
+combinations = [x for x in product(buttons)]
 for combination in combinations:
     display = '0'
     for button in combination:
