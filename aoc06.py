@@ -68,8 +68,8 @@ for node in corners[1:]:
 
 # Determine what the diagonals are
 for node in corners[1:]:
-    if nx.shortest_path_length != side_length:
-        diagonals = [node1, node]
+    if nx.shortest_path_length(G, corner1, node) != side_length:
+        diagonals = [corner1, node]
         break
 
 corner3 = diagonals[1]
