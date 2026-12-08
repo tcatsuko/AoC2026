@@ -7,7 +7,6 @@ f.close()
 seed = raw_input[0].split(': ')[1]
 pw_start_index = int(raw_input[1].split(': ')[1])
 pw_length = int(raw_input[2].split(': ')[1])
-...
 
 def getFromSeed(seed, currentIndex):
     if currentIndex < len(seed):
