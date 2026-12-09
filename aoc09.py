@@ -150,6 +150,7 @@ def run_trace(mainboard, start_pos, direction):
         next_trace = mainboard[current_pos[1] + direction[1]][current_pos[0] + direction[0]]
         next_pos = (current_pos[0] + direction[0], current_pos[1] + direction[1])
     if next_pos in [up, down, left, right]:
+        # This tells you that connecting with next_pos would close the loop early.
         return (False, next_pos)
     return (True, (0,0))
 def count_damaged(mainboard):
@@ -272,10 +273,7 @@ def make_guesses(mainboard):
                                     new_mainboard[y][x] = '7'
 
     return new_mainboard
-
-
-
-                    
+               
 while (count_damaged(mainboard) > 0):
     new_mainboard = find_connections(mainboard)
     while new_mainboard != mainboard:
