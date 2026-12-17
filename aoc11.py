@@ -1,6 +1,6 @@
 from math import inf
 from collections import Counter
-f = open('test_aoc11.txt','rt')
+f = open('aoc11.txt','rt')
 
 raw_input = []
 for line in f:
@@ -45,6 +45,7 @@ print('Part 1: ' + str(acc))
 # Taking an idea from reddit
 # [low, high, count]
 # transformation -> normalization if a range is split (has < or > in instruction)
+seed = 10**30
 ranges = [(-inf, inf, 1)]
 for line in raw_input:
     new_ranges = []
@@ -57,7 +58,10 @@ for line in raw_input:
             if op == '+':
                 new_range = (r[0] + int(op2), r[1] + int(op2), r[2])
             else:
-                new_range = (int(op1) - r[1], int(op1) - r[0], r[2])
+                low_side = int(op1) - r[0]
+                high_side = int(op1) - r[1]
+                new_range = (min(low_side, high_side), max(low_side, high_side), r[2])
+                #new_range = (int(op1) - r[1], int(op1) - r[0], r[2])
             new_ranges += [new_range]
             
     else:
@@ -69,41 +73,56 @@ for line in raw_input:
         cd = split_line[8]
         if test == '<':
             for r in ranges:
-                if r[0] <= int(cd) <= r[1]:
+                if r[0] < int(cd) <= r[1]:
                     new_ranges += [(int(cd), r[1], r[2])]
                     if op == '-':
-                        new_low = int(op1) - int(cd) - 1 
+                        new_low = int(op1) - (int(cd) - 1) 
                         new_high = int(op1) - r[0]
-                        new_ranges += [(new_low, new_high, r[2])]
+                        new_ranges += [(min(new_low, new_high), max(new_low, new_high), r[2])]
+                        # new_ranges += [(new_low, new_high, r[2])]
                     else:
                         new_low = r[0] + int(op2)
-                        new_high = int(cd) - 1 + int(op2)
-                        new_ranges += [(new_low, new_high, r[2])]
+                        new_high = (int(cd) - 1) + int(op2)
+                        new_ranges += [(min(new_low, new_high), max(new_low, new_high), r[2])]
                 elif int(cd) > r[1]:
                     if op == '+':
-                        new_ranges += [(r[0] + int(op2), r[1] + int(op2), r[2])]
+                        new_low = r[0] + int(op2)
+                        new_high = r[1] + int(op2)
+                        new_ranges += [(min(new_low, new_high), max(new_low, new_high), r[2])]
+                        # new_ranges += [(r[0] + int(op2), r[1] + int(op2), r[2])]
                     else:
-                        new_ranges += [(int(op1) - r[1], int(op1) - r[0], r[2])]
+                        new_low = int(op1) - r[0]
+                        new_high = int(op1) - r[1]
+                        new_ranges += [(min(new_low, new_high), max(new_low, new_high), r[2])]
+                        #new_ranges += [(int(op1) - r[1], int(op1) - r[0], r[2])]
                 else:
                     new_ranges += [r]
         else:
             for r in ranges:
-                if r[0] <= int(cd) <= r[1]:
+                if r[0] <= int(cd) < r[1]:
                     new_ranges += [(r[0], int(cd), r[2])]
                     if op == '-':
                         new_low = int(op1) - r[1]
-                        new_high = int(op1) - int(cd) + 1
-                        new_ranges += [(new_low, new_high, r[2])]
+                        new_high = int(op1) - (int(cd) + 1)
+                        new_range = (min(new_low, new_high), max(new_low, new_high), r[2])
+                        new_ranges += [(min(new_low, new_high), max(new_low, new_high), r[2])]
+                        # new_ranges += [(new_low, new_high, r[2])]
                     else:
                         new_low = int(cd) + 1 + int(op2)
                         new_high = r[1] + int(op2)
-                        new_ranges += [(new_low, new_high, r[2])]
+                        new_ranges += [(min(new_low, new_high), max(new_low, new_high), r[2])]
                 elif int(cd) < r[0]:
                     if op == '+':
-                        new_range += (r[0] + int(op2), r[1] + int(op2), r[2])
+                        new_low = r[0] + int(op2)
+                        new_high = r[1] + int(op2)
+                        new_ranges += [(min(new_low, new_high), max(new_low, new_high), r[2])]
+                        # new_ranges += [(r[0] + int(op2), r[1] + int(op2), r[2])]
                     else:
-                        new_range = (int(op1) - r[1], int(op1) - r[0], r[2])
-                    new_ranges += [new_range]
+                        new_low = int(op1) - r[0]
+                        new_high = int(op1) - r[1]
+                        new_range = (min(new_low, new_high), max(new_low, new_high), r[2])
+                        # new_range = (int(op1) - r[1], int(op1) - r[0], r[2])
+                        new_ranges += [(min(new_low, new_high), max(new_low, new_high), r[2])]
                 else:
                     new_ranges += [r]
     pts = Counter()
@@ -120,4 +139,7 @@ for line in raw_input:
             start = cur
             count += cnt
     ...
-...
+for r in ranges:
+    if r[0] == 2026:
+        part2 = r[2]
+print('Part 2: ' + str(part2)) 
